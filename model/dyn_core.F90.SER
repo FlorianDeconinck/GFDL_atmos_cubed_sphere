@@ -452,9 +452,10 @@ contains
 !$ser data_writeonly use_old_omega=flagstruct%use_old_omega nord=flagstruct%nord
 !$ser data_writeonly a2b_ord=flagstruct%a2b_ord a_imp=flagstruct%a_imp scale_z=flagstruct%scale_z
 !$ser data_writeonly do_vort_damp=flagstruct%do_vort_damp n_sponge=flagstruct%n_sponge d_ext=flagstruct%d_ext do_f3d=flagstruct%do_f3d
-!$ser data_writeonly hord_tr=flagstruct%hord_tr dddmp=flagstruct%dddmp d4_bg_top=flagstruct%d4_bg_top d4_bg_bot=flagstruct#d4_bg_bot fill_dp=flagstruct%fill_dp
+!$ser data_writeonly hord_tr=flagstruct%hord_tr dddmp=flagstruct%dddmp d4_bg_top=flagstruct%d4_bg_top d4_bg_bot=flagstruct%d4_bg_bot fill_dp=flagstruct%fill_dp
 !$ser data_writeonly fv_debug=flagstruct%fv_debug m_split=flagstruct%m_split use_logp=flagstruct%use_logp
 !$ser data_writeonly tau=flagstruct%tau RF_fast=flagstruct%RF_fast do_tofd=do_tofd beljaars_tofd=flagstruct%Beljaars_TOFD rot3=rot3
+!$ser data_writeonly use_cond=use_cond moist_cappa=moist_cappa
 
 !-----------------------------------------------------
   do it=1,n_split
