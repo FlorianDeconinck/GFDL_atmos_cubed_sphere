@@ -51,6 +51,7 @@ module sw_core_mod
  use fv_arrays_mod, only: fv_grid_type, fv_grid_bounds_type, fv_flags_type
  use a2b_edge_mod, only: a2b_ord4
  !$ser verbatim use k_checkpoint, only: get_k,get_nz
+ !$ser verbatim use utils_ppser_kbuff, only: fs_write_kbuff
 
 #ifdef SW_DYNAMICS
  use test_cases_mod,   only: test_case
@@ -1491,6 +1492,10 @@ module sw_core_mod
                 ke(i,j) = ke(i,j) + vort(i,j)
          enddo
       enddo
+      !$ser savepoint SmagCorner-In
+      !$ser data_kbuff k=k k_size=nz u=u v=v smag_c=vort nord_col=nord_dup
+      !$ser savepoint SmagCorner-Out
+      !$ser data_kbuff k=k k_size=nz smag_c=vort
    else
 !--------------------------
 ! Higher order divg damping
@@ -1571,13 +1576,18 @@ module sw_core_mod
 
      enddo ! n-loop
      
-     !TODO(rc) savepoint for smag_corner-In
+     !$ser savepoint SmagCorner-In
+     !$ser data_kbuff k=k k_size=nz u=u v=v smag_c=vort nord_col=nord_dup
+     !$ser verbatim if (k == nz) then
+     !$ser data dt=dt
+     !$ser verbatim endif
      if ( dddmp<1.E-5) then
           vort(:,:) = 0.
      else
           call smag_corner(abs(dt), u, v, vort, bd, npx, npy, gridstruct, ng)
      endif
-     !TODO(rc) savepoint for smag_corner-Out
+     !$ser savepoint SmagCorner-Out
+     !$ser data_kbuff k=k k_size=nz smag_c=vort
 
      dd8   = gridstruct%da_min * d4_bg**n2  ! higher order damping coeficient
      do j=js,je+1
