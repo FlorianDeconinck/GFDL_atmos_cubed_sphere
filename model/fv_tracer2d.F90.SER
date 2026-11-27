@@ -162,7 +162,8 @@ subroutine tracer_2d_1L(q, dp1, mfx, mfy, cx, cy, gridstruct, bd, domain, npx, n
       !$ser verbatim ser_on=fs_is_serialization_on()
 
    !$ser savepoint TracerCMax-In
-   !$ser data cx_R4=cx cy_R4=cy cmax=cmax
+   !$ser data cmax=cmax
+   !$ser data_writeonly cx_R4=cx cy_R4=cy
 !$OMP parallel do default(none) shared(is,ie,js,je,isd,ied,jsd,jed,npz,cx,xfx,dxa,dy, &
 !$OMP                                  sin_sg,cy,yfx,dya,dx) private(i,j,k)
   do k=1,npz

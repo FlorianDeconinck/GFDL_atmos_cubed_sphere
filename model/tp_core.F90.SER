@@ -53,6 +53,7 @@ module tp_core_mod
  use fv_grid_utils_mod, only: big_number
  use fv_arrays_mod,     only: fv_grid_type, fv_grid_bounds_type
 !$ser verbatim use k_checkpoint, only: get_k,get_nz
+!$ser verbatim use utils_ppser_kbuff, only: fs_write_kbuff
 
  implicit none
 
