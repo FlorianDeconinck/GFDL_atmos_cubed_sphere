@@ -521,9 +521,13 @@ contains
       if (.not. hydrostatic) dwdt_rf =  w(is:ie,js:je,:)
       if (.not.flagstruct%RF_fast .and. flagstruct%tau > 0. ) then
         if ( gridstruct%grid_type<4 ) then
+             !$ser savepoint Rayleigh_Super-In
+             !$ser data dt=bdt pm=pfull phis=phis u=u v=v w=w pt=pt ua=ua va=va delz=delz
              call Rayleigh_Super(abs(bdt), npx, npy, npz, ks, pfull, phis, flagstruct%tau, u, v, w, pt,  &
                   ua, va, delz, gridstruct%agrid, cp_air, rdgas, ptop, hydrostatic,    &
                  (.not. neststruct%nested), flagstruct%rf_cutoff, gridstruct, domain, bd)
+             !$ser savepoint Rayleigh_Super-Out
+             !$ser data u=u v=v w=w pt=pt ua=ua va=va delz=delz
         else
              call Rayleigh_Friction(abs(bdt), npx, npy, npz, ks, pfull, flagstruct%tau, u, v, w, pt,  &
                   ua, va, delz, cp_air, rdgas, ptop, hydrostatic, .true., flagstruct%rf_cutoff, gridstruct, domain, bd)
